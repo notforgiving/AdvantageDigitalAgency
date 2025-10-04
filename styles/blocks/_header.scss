@@ -1,0 +1,122 @@
+@use "../helpers" as *;
+
+.header {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  width: 100vw;
+  animation-name: scrolling-header;
+  animation-fill-mode: both;
+  animation-timeline: scroll(root block);
+  animation-range: 0% 0.5%;
+  transition: var(--transition-duration);
+  background: var(--transparent);
+
+  @keyframes scrolling-header {
+    to {
+      border-radius: 0 0 20px 20px;
+      @include blueGlass;
+    }
+  }
+
+  // .header__inner
+  &__inner {
+    @include flex-center;
+    position: relative;
+    padding-block: fluid(36, 15);
+
+    @include tablet {
+      justify-content: space-between;
+    }
+  }
+  // .header__logo
+  &__logo {
+    @include tablet-above {
+      @include abs-y;
+      position: absolute !important;
+      left: var(--container-padding-x);
+    }
+  }
+  // .header__overlay
+  &__overlay {
+    @include tablet {
+      position: relative;
+      &.is-active {
+        .header__menu {
+          display: none;
+        }
+      }
+    }
+  }
+  // .header__menu
+  &__menu {
+    border-radius: var(--border-radius);
+    transition: var(--transition-duration);
+    @include blueGlass;
+
+    @include tablet-above {
+      @include hideGlassBg;
+    }
+
+    @include tablet {
+      @include abs;
+      position: fixed;
+      @include hide;
+      left: auto;
+      right: rem(20);
+      top: calc(#{rem(116)} + #{rem(10)});
+      translate: 100% 0%;
+    }
+    @include mobile {
+      right: rem(10);
+      top: calc(#{rem(100)} + #{rem(10)});
+    }
+
+    @include mobile-s {
+      top: calc(#{rem(74)} + #{rem(10)});
+    }
+  }
+
+  // .header__menu-list
+  &__menu-list {
+    border-radius: var(--border-radius);
+    padding: rem(16) rem(40);
+    @include flex-center;
+    gap: rem(30);
+
+    @include tablet {
+      flex-direction: column;
+    }
+    @include mobile {
+      padding: rem(20) rem(30);
+    }
+  }
+  // .header__menu-item
+  &__menu-item {
+    padding: rem(4);
+  }
+  // .header__menu-link
+  &__menu-link {
+    font-weight: 600;
+    font-size: 16px;
+    @include tablet {
+      white-space: nowrap;
+    }
+  }
+  // .header__burger-button
+  &__burger-button {
+    @include tablet {
+      @include hideGlassBg;
+    }
+  }
+}
+
+body {
+  &.is-active {
+    .header__menu {
+      @include show;
+      translate: 0%;
+      z-index: 20;
+    }
+  }
+}

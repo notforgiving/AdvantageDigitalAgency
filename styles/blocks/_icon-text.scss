@@ -1,0 +1,35 @@
+@use "../helpers" as *;
+
+.icon-text {
+  display: inline-flex;
+  align-items: center;
+  column-gap: rem(20);
+
+  &::before {
+    --size: #{rem(30)};
+
+    @include square(var(--size));
+
+    content: "";
+    flex-shrink: 0;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  &--mail {
+    &::before {
+      background-image: url("../../icons/mail.svg");
+    }
+  }
+  &--map {
+    &::before {
+      background-image: url("../../icons/map.svg");
+    }
+  }
+  &--phone {
+    &::before {
+      background-image: url("../../icons/phone.svg");
+    }
+  }
+}

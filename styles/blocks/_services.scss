@@ -1,0 +1,47 @@
+@use "../helpers" as *;
+
+.services {
+  // .services_title
+  &_title {
+    text-align: center;
+  }
+  // .services__container
+  &__container {
+    display: grid;
+    gap: rem(60);
+  }
+  // .services__grid
+  &__grid {
+    display: grid;
+    gap: rem(30);
+    &--2-cols {
+      grid-template-columns: 1fr;
+      @include mobile-above {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @include laptop-above {
+      max-width: 65%;
+      margin-inline: auto;
+    }
+  }
+  // .services__grid-column
+  &__grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: rem(30);
+  }
+  // .services__item
+  &__item {
+    @include glassBlock;
+    padding: fluid(40, 20);
+    display: grid;
+    gap: rem(20);
+  }
+  // .services__item-title
+  &__item-title {
+  }
+  // .services__item-details
+  &__item-details {
+  }
+}

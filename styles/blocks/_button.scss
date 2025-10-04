@@ -1,0 +1,32 @@
+@use "../helpers" as *;
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  min-width: rem(210);
+  padding: rem(16) rem(18);
+  font-size: rem(16);
+  color: var(--color-light);
+  white-space: nowrap;
+  background: var(--gradient);
+  border-radius: var(--border-radius);
+  font-weight: 700;
+
+  @include hover {
+    box-shadow: 0 rem(5) rem(24) 0 var(--color-blue-70);
+    color: var(--color-light);
+    background: radial-gradient(
+      51.23% 100% at 49.06% 100%,
+      var(--color-blue-80) 0%,
+      var(--color-blue-20) 100%
+    );
+  }
+  @include active {
+    background: radial-gradient(
+      51.23% 100% at 49.06% 100%,
+      var(--color-blue-90) 0%,
+      var(--color-blue-100) 100%
+    );
+    box-shadow: 0 rem(5) rem(24) 0 var(--transparent);
+  }
+}

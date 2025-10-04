@@ -1,0 +1,63 @@
+@use "../helpers" as *;
+
+.burger-button {
+  border-radius: var(--border-radius);
+  @include blueGlass;
+
+  &.is-active {
+    .burger-button__line {
+      &:nth-child(1) {
+        top: 50%;
+        rotate: 45deg;
+      }
+      &:nth-child(2) {
+        width: 0%;
+      }
+      &:nth-child(3) {
+        top: 50%;
+        rotate: -45deg;
+        translate: 0;
+      }
+    }
+  }
+
+  // .burger-button__container
+  &__container {
+    border-radius: var(--border-radius);
+    width: rem(64);
+    height: rem(60);
+    @include flex-center;
+
+    @include mobile-s {
+      @include square(#{rem(44)});
+    }
+  }
+
+  // .burger-button__inner
+  &__inner {
+    position: relative;
+    @include square(#{rem(20)});
+  }
+  // .burger-button__line
+  &__line {
+    position: absolute;
+    top: rem(3);
+    left: 0%;
+    width: 100%;
+    height: rem(2);
+    background: var(--color-light);
+    border-radius: var(--border-radius);
+    transition: var(--transition-duration);
+    &:nth-child(2) {
+      width: 80%;
+      right: 0;
+      left: auto;
+      @include abs-y;
+      transition: 0s;
+    }
+    &:nth-child(3) {
+      top: calc(100% - #{rem(3)});
+      translate: 0 -100%;
+    }
+  }
+}

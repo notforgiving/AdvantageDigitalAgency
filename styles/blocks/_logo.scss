@@ -1,0 +1,8 @@
+@use "../helpers" as *;
+
+.logo {
+  // .logo__image
+  &__image {
+    width: fluid(289, 143);
+  }
+}

@@ -1,0 +1,49 @@
+@use "helpers" as *;
+
+:root {
+  --color-dark-10: #020111;
+  --color-dark-20: #02011100;
+  --color-light: #ffffff;
+  --color-blue-10: #2a85fc;
+  --color-blue-20: #0154e9;
+  --color-blue-30: #2680fa;
+  --color-blue-40: #071334;
+  --color-blue-50: #22bcf8;
+  --color-blue-60: #0255ea;
+  --color-blue-70: #0053e8;
+  --color-blue-80: #2ad3fc;
+  --color-blue-90: #004eb3;
+  --color-blue-100: #002e80;
+
+  --transparent: rgb(from var(--color-light) r g b / 0%);
+
+  --section-gap: #{fluid(140, 60)};
+
+  --gradient: radial-gradient(
+    51.23% 100% at 49.06% 100%,
+    var(--color-blue-10) 0%,
+    var(--color-blue-20) 100%
+  );
+
+  --border-radius: #{rem(10)};
+
+  --font-family: "Segoe UI", sans-serif;
+  --second-family: "Inter", sans-serif;
+
+  --container-width: #{rem(1720)};
+  --container-padding-x: #{rem(20)};
+
+  --transition-duration: 0.2s;
+
+  --100vw: calc(100vw - var(--scrollbar-width));
+
+  @include laptop {
+    --container-width: #{rem(1080)};
+  }
+  @include tablet {
+    --container-width: #{rem(1113)};
+  }
+  @include mobile {
+    --container-width: #{rem(624)};
+  }
+}

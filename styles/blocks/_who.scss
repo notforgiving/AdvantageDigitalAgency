@@ -1,0 +1,40 @@
+@use "../helpers" as *;
+
+.who {
+  margin-top: calc(#{fluid(140, 60)} * 1);
+
+  @include tablet-above {
+    margin-top: calc(#{fluid(140, 60)} * -1);
+  }
+  // .who__container
+  &__container {
+  }
+  // .who__inner
+  &__inner {
+    display: grid;
+    gap: fluid(100, 60);
+  }
+  // .who__block
+  &__block {
+    display: grid;
+    gap: rem(40);
+
+    &:first-child {
+      justify-items: center;
+      @include laptop-above {
+        max-width: 50%;
+        margin-inline: auto;
+      }
+    }
+  }
+  // .who__title
+  &__title {
+  }
+  // .who__details
+  &__details {
+    text-align: center;
+  }
+  // .who__crads
+  &__crads {
+  }
+}

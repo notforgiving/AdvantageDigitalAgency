@@ -1,0 +1,15 @@
+@use "../helpers" as *;
+
+.industries {
+  // .industries__container
+  &__container {
+    display: grid;
+    gap: rem(40);
+  }
+  // .industries__title
+  &__title {
+    text-align: center;
+  }
+  // .industries__cards
+  &__cards {}
+}

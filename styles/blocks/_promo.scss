@@ -1,0 +1,50 @@
+@use "../helpers" as *;
+
+.promo {
+  padding-top: fluid(136, 97);
+  background-position: top left;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  @include flex-center;
+  flex-direction: column;
+
+  @include mobile {
+    justify-content: flex-end;
+  }
+
+  // .promo__container
+  &__container {
+    @include flex-center;
+    justify-content: flex-end;
+  }
+
+  // .promo__inner
+  &__inner {
+    display: grid;
+    gap: rem(46);
+    justify-items: baseline;
+    @include mobile-above {
+      max-width: 58%;
+    }
+    @include mobile {
+      translate: 0 20%;
+      justify-items: center;
+    }
+  }
+
+  // .promo__title
+  &__title {
+    @include mobile {
+      text-align: center;
+    }
+  }
+  // .promo__description
+  &__description {
+    @include glassBlock;
+    font-weight: 400;
+  }
+  // .promo__button
+  &__button {
+  }
+}

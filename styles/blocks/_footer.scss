@@ -1,0 +1,11 @@
+@use "../helpers" as *;
+
+.footer {
+  margin-top: var(--section-gap);
+  // .footer__container
+  &__container {
+    padding-block: rem(30);
+    text-align: center;
+    font-size: rem(14);
+  }
+}

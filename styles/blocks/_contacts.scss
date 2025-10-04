@@ -1,0 +1,44 @@
+@use "../helpers" as *;
+
+.contacts {
+  // .contacts__container
+  &__container {
+    display: grid;
+    gap: rem(60);
+    @include mobile-above {
+      max-width: 70%;
+    }
+  }
+  // .contacts__title
+  &__title {
+    text-align: center;
+  }
+  // .contacts__content
+  &__content {
+    display: grid;
+    gap: rem(60);
+    @include tablet-above {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  // .contacts__call
+  &__call {
+    display: grid;
+    gap: rem(40);
+  }
+  // .contacts__call-title
+  &__call-title {
+    @include fluid-text(40, 20);
+  }
+  // .contacts__call-text
+  &__call-text {
+  }
+  // .contacts__info
+  &__info {
+    display: grid;
+    gap: rem(40);
+  }
+  // .contacts__info-item
+  &__info-item {
+  }
+}
